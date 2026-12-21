@@ -386,6 +386,16 @@ footer{border-top:0;}
   .js .split .ch,.js .hero-fade,.js .photo-frame,.js .proj.rv .proj-cover{transform:none;opacity:1;clip-path:none;}
   .video-zone{transform:none;border-radius:0;}
 }
+
+/* Cinematic grade on video covers */
+.proj-cover img,.reel-card img{filter:contrast(1.08) saturate(.72) brightness(.78);}
+.proj:hover .proj-cover img,.reel-card:hover img{filter:contrast(1.04) saturate(1) brightness(1);}
+.proj-cover::before,.reel-card::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(130% 100% at 50% 40%,transparent 50%,rgba(0,0,0,.6)),linear-gradient(to top,rgba(8,8,8,.5),transparent 45%),linear-gradient(135deg,rgba(255,110,0,.07),transparent 50%);
+  transition:opacity .6s;}
+.proj:hover .proj-cover::before,.reel-card:hover::before{opacity:.3;}
+.proj-cover .play-overlay,.reel-card .play-overlay{z-index:2;}
+.reel-card .reel-meta{z-index:2;}
 </style>
 </head>
 <body>
@@ -833,13 +843,13 @@ document.querySelectorAll('img[data-vimeo]').forEach(img => {
   const id = img.getAttribute('data-vimeo');
   const giveUp = () => { img.onerror = null; img.style.visibility = 'hidden'; img.parentElement.classList.add('noimg'); };
   const fallback = () => { img.onerror = giveUp; img.src = `https://vumbnail.com/${id}.jpg`; img.style.objectFit = 'cover'; };
-  fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${id}&width=1280`)
+  fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${id}&width=1920`)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       if (!data.thumbnail_url) throw new Error('no thumbnail');
       // Get highest quality: replace default size with _1280
       img.onerror = fallback;
-      img.src = data.thumbnail_url.replace(/_\d+x\d+/, '_1280');
+      img.src = data.thumbnail_url.replace(/_\d+(x\d+)?(?=\?|$)/, '_1920x1080');
       img.style.objectFit = 'cover';
     })
     .catch(fallback);

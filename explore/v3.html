@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>rohan dhumal — motion designer · playful preview</title>
+<meta name="robots" content="noindex"/>
+<meta name="description" content="Rohan Dhumal is a motion designer in Mumbai making brand films, product VFX and AI-generated campaigns."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter+Tight:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0a0a;--ink:#f4f2ee;--dim:#8d8a84;--line:#242322;--or:#ff5a1f;--vi:#7b5cff;--li:#c8f23a;--pk:#ff7ad9;--ye:#ffc53d;--pad:clamp(18px,3.4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:900;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--li);outline-offset:3px}
+.chunk{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95;text-transform:lowercase}
+.mono{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+@media(hover:hover) and (pointer:fine){body,button,a{cursor:none}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;background:var(--ink);z-index:1000;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s,background .25s;display:grid;place-items:center;font:700 10px 'Space Mono',monospace;color:#000;letter-spacing:.06em}
+.cur.big{width:74px;height:74px;background:var(--li);mix-blend-mode:normal}
+@media(hover:none){.cur{display:none}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference}
+.logo{display:grid;grid-template-columns:repeat(3,8px);gap:2px}
+.logo i{width:8px;height:8px;background:var(--ink)}
+.logo i.o{background:transparent}
+header nav{display:flex;gap:22px;font-weight:600;font-size:17px}
+header nav a{position:relative}
+header nav a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s}
+header nav a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:90px var(--pad) 110px;text-align:center}
+.word{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,.6vw,10px);--h:clamp(96px,17vw,250px)}
+.L{position:relative;height:var(--h);width:calc(var(--h)*.74);display:block}
+.L svg{width:100%;height:100%;overflow:visible;display:block}
+.L .tip{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s;color:var(--dim)}
+.L:hover .tip,.L:focus-visible .tip{opacity:1;transform:translate(-50%,-120%)}
+/* r jelly */
+.Lr svg{transform-origin:50% 100%;animation:jelly 2.6s cubic-bezier(.3,0,.3,1) infinite}
+.Lr:hover svg{animation-duration:.7s}
+@keyframes jelly{0%,100%{transform:scale(1,1)}18%{transform:scale(1.12,.86)}34%{transform:scale(.92,1.1)}50%{transform:scale(1.04,.97)}64%{transform:scale(.99,1.02)}}
+/* o 3D */
+.Lo{perspective:600px}
+.Lo svg{animation:spin 5s linear infinite;transform-style:preserve-3d}
+.Lo:hover svg{animation-duration:1.2s}
+@keyframes spin{to{transform:rotateY(360deg)}}
+/* h pixels */
+.Lh .px{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(7,1fr);gap:3%}
+.Lh .px i{background:var(--ye);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;animation:blip 3s steps(1) infinite;animation-delay:var(--d)}
+.Lh .px i.e{background:transparent;animation:none}
+.Lh:hover .px i:not(.e){transform:translate(var(--sx),var(--sy)) rotate(var(--sr));opacity:.85}
+@keyframes blip{0%,100%{filter:none}50%{filter:brightness(1.35)}}
+/* a draw */
+.La path,.La circle{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 3.4s cubic-bezier(.6,0,.3,1) infinite}
+.La:hover path,.La:hover circle{animation-duration:1.2s}
+@keyframes draw{0%{stroke-dashoffset:300}25%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-300}}
+/* n footage */
+.Ln{transition:transform .4s}
+.Ln:hover{transform:rotate(-6deg) scale(1.05)}
+.sub{font-size:clamp(40px,8.4vw,130px);margin-top:clamp(4px,1vw,14px)}
+.hero .meta{margin-top:clamp(20px,3vw,36px);color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.hero .meta b{color:var(--li);font-weight:400}
+.ticker{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);overflow:hidden;padding:16px 0}
+.ticker div{display:flex;gap:34px;width:max-content;animation:tick 26s linear infinite;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(18px,2vw,26px);text-transform:lowercase;white-space:nowrap}
+.ticker span.s{color:var(--or)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* section index (desktop) */
+.idx{position:fixed;left:var(--pad);bottom:24px;z-index:60;display:grid;gap:10px;mix-blend-mode:difference;opacity:0;transition:opacity .4s}
+.idx.on{opacity:1}
+.idx a{display:flex;align-items:center;gap:10px;color:#6f6c67}
+.idx a::before{content:'';width:7px;height:7px;background:currentColor;opacity:0;transition:opacity .2s}
+.idx a.on{color:var(--ink)}
+.idx a.on::before{opacity:1}
+@media(max-width:1100px){.idx{display:none}}
+
+/* work cylinder */
+#work{position:relative}
+.cyl-wrap{height:420vh;position:relative}
+.cyl-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cyl-head{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 var(--pad) 0 calc(var(--pad) + clamp(0px,12vw,160px));gap:20px;z-index:3}
+.cyl-head h2{font-size:clamp(34px,5vw,76px)}
+.cyl-head .cnt{color:var(--dim);text-align:right}
+.cyl-head .cnt b{color:var(--li);font-weight:400}
+.stage{--w:min(420px,62vw);width:var(--w);aspect-ratio:16/10;perspective:1100px;position:relative;margin-top:40px}
+.ring{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.panel{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:#151515;backface-visibility:visible;transition:filter .2s}
+.panel img{width:100%;height:100%;object-fit:cover}
+.panel::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.cap{margin-top:clamp(34px,5vh,60px);text-align:center;z-index:3;padding:0 var(--pad)}
+.cap h3{font-size:clamp(26px,3.6vw,54px)}
+.cap p{color:var(--dim);margin-top:8px}
+.cap button{margin-top:16px;border:1px solid var(--ink);border-radius:99px;padding:10px 20px;min-height:44px;font-weight:600;transition:background .2s,color .2s}
+.cap button:hover{background:var(--li);color:#000;border-color:var(--li)}
+.cyl-hint{position:absolute;bottom:22px;color:var(--dim)}
+
+/* statement */
+.state{padding:clamp(100px,14vw,200px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.state h2{font-family:'Inter Tight',sans-serif;font-weight:500;letter-spacing:-.045em;line-height:.92;font-size:clamp(46px,8vw,128px)}
+.state .r{text-align:right}
+.wave{display:inline-block}
+.wave span{display:inline-block;color:var(--or);animation:wave 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes wave{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14%) rotate(-6deg)}60%{transform:translateY(4%) rotate(3deg)}}
+.stag{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,7vw,110px);font-weight:600;font-size:clamp(16px,1.3vw,19px);line-height:1.25}
+.stag p:nth-child(2){margin-top:60px}.stag p:nth-child(3){margin-top:120px}
+@media(max-width:760px){.state{grid-template-columns:1fr}.state .r{text-align:left}.stag{grid-template-columns:1fr}.stag p{margin-top:0!important}}
+
+/* social: tilted wall */
+.social{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100svh;border-top:1px solid var(--line)}
+.wall{position:relative;overflow:hidden;background:#0d0d0d}
+.wall-in{position:absolute;left:50%;top:50%;width:150%;transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-32deg);transform-style:preserve-3d}
+.wall-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;animation:drift 40s linear infinite}
+.wall-col div{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#1b1b1b;box-shadow:0 30px 40px rgba(0,0,0,.5)}
+.wall-col div:nth-child(3n){aspect-ratio:16/10}
+.wall-col img{width:100%;height:100%;object-fit:cover}
+@keyframes drift{to{transform:translateY(-50%)}}
+.wall::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--bg))}
+.soc-r{padding:clamp(60px,8vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.soc-r h2{font-family:'Inter Tight',sans-serif;font-weight:500;letter-spacing:-.045em;line-height:.92;font-size:clamp(44px,6vw,96px)}
+.soc-r > p{color:var(--dim);max-width:36ch;margin:22px 0 30px}
+.rlist{border-top:1px solid var(--line)}
+.rlist button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .3s,color .3s}
+.rlist button:hover{padding-left:12px;color:var(--li)}
+.rlist b{font-weight:600;font-size:clamp(18px,1.6vw,22px)}
+.rlist span{color:var(--dim)}
+@media(max-width:860px){.social{grid-template-columns:1fr}.wall{height:60vh}}
+
+/* about */
+.about{padding:clamp(90px,12vw,170px) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--line)}
+.about .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.about .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.about .ph:hover img{filter:none}
+.about .lead{font-size:clamp(26px,3.2vw,48px);line-height:1.05;margin-bottom:28px}
+.about .lead em{font-style:normal;color:var(--li)}
+.about p{color:var(--dim);max-width:62ch;margin-bottom:14px}
+.xp{margin-top:34px;border-top:1px solid var(--line)}
+.xp li{list-style:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.xp b{font-weight:600}.xp span{color:var(--dim)}.xp time{color:var(--dim)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tools li{list-style:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.about .ph{aspect-ratio:4/3}.xp li{grid-template-columns:1fr auto}.xp span{grid-column:1/-1;margin-top:-8px}}
+
+/* contact */
+.contact{padding:clamp(100px,14vw,200px) var(--pad) 0;text-align:center;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.big{font-size:clamp(52px,11vw,190px)}
+.big .bl{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
+.big .bl:hover{transform:translateY(-14%) rotate(-8deg) scale(1.1);color:var(--c)}
+.c-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:clamp(28px,4vw,48px) 0 clamp(80px,10vw,140px)}
+.pill{min-height:48px;padding:0 22px;border-radius:99px;border:1px solid #4a4845;display:inline-flex;align-items:center;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.pill.solid{background:var(--li);color:#000;border-color:var(--li)}
+.pill:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+.mail{display:block;color:var(--dim);margin-top:18px;font-size:clamp(15px,1.4vw,18px)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px var(--pad);color:var(--dim);border-top:1px solid var(--line)}
+
+/* case overlay */
+.case{position:fixed;inset:0;z-index:950;background:var(--bg);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.case.open{opacity:1;visibility:visible}
+.case-in{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+.case-hd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:68px;background:var(--bg)}
+.case-hd span{color:var(--dim)}
+.case-hd button{min-height:44px;padding:0 18px;border:1px solid #4a4845;border-radius:99px}
+.case-hd button:hover{border-color:var(--ink)}
+.case h2{font-size:clamp(36px,6vw,96px);margin:18px 0 28px}
+.player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}
+.player.vert{aspect-ratio:9/16;height:80vh;width:auto;margin:0 auto}
+.player iframe,.player img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.case-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);padding:clamp(28px,4vw,56px) 0}
+.case-body > p{font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.facts{display:grid;gap:16px;align-content:start}
+.facts div{border-top:1px solid var(--line);padding-top:10px}
+.facts dt{color:var(--dim);margin-bottom:4px}
+.facts .hl{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,52px);color:var(--li);line-height:1}
+.case-nav{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:22px 0 60px}
+.case-nav button{text-align:left;min-height:44px}.case-nav button:last-child{text-align:right}
+.case-nav small{display:block;color:var(--dim)}
+.case-nav b{font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(16px,1.8vw,22px);text-transform:lowercase}
+@media(max-width:860px){.case-body{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<header>
+  <a href="#top" class="logo" aria-label="Rohan Dhumal, home"><i></i><i></i><i class="o"></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i></a>
+  <nav aria-label="Main"><a href="#work">work</a><a href="#social">social</a><a href="#about">about</a><a href="#contact">contact</a></nav>
+</header>
+
+<nav class="idx mono" id="idx" aria-label="Sections">
+  <a href="#work">Work</a><a href="#state">Approach</a><a href="#social">Social</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rohan Dhumal, motion designer</h1>
+  <div class="word" aria-hidden="true">
+    <span class="L Lr" tabindex="-1"><span class="tip mono">squash &amp; stretch</span>
+      <svg viewBox="0 0 100 130"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#ff5a1f"/><stop offset="1" stop-color="#c8300a"/></linearGradient></defs>
+        <path d="M28 124V62M28 86C28 62 44 52 74 54" fill="none" stroke="url(#gr)" stroke-width="30" stroke-linecap="round"/>
+        <path d="M21 108V70M30 66C36 60 46 58 58 58" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg></span>
+    <span class="L Lo" tabindex="-1"><span class="tip mono">3d extrude</span>
+      <svg viewBox="0 0 100 130"><g fill="none" stroke-width="26">
+        <circle cx="56" cy="92" r="30" stroke="#3a2a8a"/><circle cx="54" cy="90" r="30" stroke="#47339f"/><circle cx="52" cy="88" r="30" stroke="#553db5"/><circle cx="50" cy="86" r="30" stroke="#6447cc"/><circle cx="48" cy="84" r="30" stroke="#7b5cff"/>
+        <circle cx="48" cy="84" r="30" stroke="#a48dff" stroke-width="4" stroke-dasharray="40 160" stroke-linecap="round" transform="rotate(-140 48 84)"/></g></svg></span>
+    <span class="L Lh" tabindex="-1"><span class="tip mono">pixel</span><span class="px" id="pxh"></span></span>
+    <span class="L La" tabindex="-1"><span class="tip mono">stroke draw</span>
+      <svg viewBox="0 0 100 130"><g fill="none" stroke="#c8f23a" stroke-width="24" stroke-linecap="round"><circle cx="44" cy="92" r="28"/><path d="M76 62V124"/></g></svg></span>
+    <span class="L Ln" tabindex="-1"><span class="tip mono">footage</span>
+      <svg viewBox="0 0 100 130"><defs><pattern id="ft" patternUnits="userSpaceOnUse" width="240" height="150"><image id="ftImg" href="" width="240" height="150" preserveAspectRatio="xMidYMid slice"/><animateTransform attributeName="patternTransform" type="translate" values="0 0;-140 0;0 0" dur="9s" repeatCount="indefinite"/></pattern></defs>
+        <path d="M26 124V62M26 92C26 70 38 58 52 58S78 70 78 92V124" fill="none" stroke="#ff7ad9" stroke-width="30" stroke-linecap="round"/>
+        <path d="M26 124V62M26 92C26 70 38 58 52 58S78 70 78 92V124" fill="none" stroke="url(#ft)" stroke-width="30" stroke-linecap="round"/></svg></span>
+  </div>
+  <p class="chunk sub">motion designer</p>
+  <p class="meta mono"><span>Mumbai</span><span>Brand films</span><span>Product VFX</span><span>AI campaigns</span><b>● Available for projects</b></p>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</section>
+
+<section id="work">
+  <div class="cyl-wrap" id="cylWrap">
+    <div class="cyl-stick">
+      <div class="cyl-head"><h2 class="chunk">selected work</h2><p class="cnt mono"><b id="cNow">01</b> / <span id="cAll">12</span></p></div>
+      <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+      <div class="cap" aria-live="polite"><h3 class="chunk" id="capT"></h3><p class="mono" id="capC"></p><button type="button" id="capB">Open project →</button></div>
+      <p class="cyl-hint mono" aria-hidden="true">Scroll to spin · click to open</p>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="state">
+  <h2>Brand films<br/>and frames</h2>
+  <h2 class="r">built to <span class="wave" id="wave">move</span></h2>
+  <div class="stag">
+    <p>I bridge traditional post-production with AI video generation.</p>
+    <p>From 360° sneaker reveals to liquid product morphs and full AI campaigns.</p>
+    <p>For India's biggest consumer brands, frame by frame.</p>
+  </div>
+</section>
+
+<section class="social" id="social">
+  <div class="wall" aria-hidden="true"><div class="wall-in"><div class="wall-col" id="wall"></div></div></div>
+  <div class="soc-r">
+    <h2>Short-form<br/>that stops<br/>the scroll</h2>
+    <p>Social reels and campaign cut-downs for Chupa Chups and Mentos.</p>
+    <div class="rlist" id="rlist"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="ph"><img src="../myphoto2.jpg" alt="Rohan Dhumal" width="800" height="1067" loading="lazy"/></div>
+  <div>
+    <p class="mono" style="color:var(--dim);margin-bottom:18px">( About )</p>
+    <p class="chunk lead">i'm rohan — senior motion designer at <em>foxymoron</em>, mumbai.</p>
+    <p>Adding life to every pixel is all I love. Motion design is my passion — I edit videos, design sound, and create 3D animations, and I constantly challenge myself to learn more.</p>
+    <p>My work spans branded content for Converse, Titan, Schwarzkopf, Sandisk, CRED, Mentos, Pond's, TVS, Puma, Onitsuka Tiger, PhonePe, Snitch and luxury labels like IRTH.</p>
+    <ul class="xp mono" id="xp"></ul>
+    <ul class="tools" id="tools"></ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="mono" style="color:var(--dim);margin-bottom:22px">( Have a brief? )</p>
+  <h2 class="chunk big" id="big">let's make it move</h2>
+  <a class="mail" href="mailto:Rohandhumal26@gmail.com">Rohandhumal26@gmail.com</a>
+  <div class="c-row">
+    <button type="button" class="pill solid" id="copy">Copy email</button>
+    <a class="pill" href="https://www.linkedin.com/in/rohan-dhumal-0b94863b2" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="pill" href="https://www.behance.net/rohandhumal1" target="_blank" rel="noopener">Behance ↗</a>
+  </div>
+  <div class="ticker" style="position:relative" aria-hidden="true"><div id="tick2"></div></div>
+  <div class="foot mono"><span>© 2026 Rohan Dhumal</span><span id="clock"></span></div>
+</section>
+</main>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="case-in">
+    <div class="case-hd"><span class="mono" id="cCat"></span><button type="button" id="cClose" class="mono">Close ✕</button></div>
+    <h2 class="chunk" id="cTitle"></h2>
+    <div class="player" id="cPlayer"></div>
+    <div class="case-body"><p id="cDesc"></p><dl class="facts mono" id="cFacts"></dl></div>
+    <div class="case-nav"><button type="button" id="cPrev"></button><button type="button" id="cNext"></button></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+ {id:'1199144512',t:'Converse India',b:'Converse',c:'Motion Design',d:'A cinematic motion campaign for Converse India — blending street culture, bold typography, and dynamic animation to bring the iconic brand to life for the Indian market.',tools:['After Effects','Premiere Pro']},
+ {id:'1199149933',t:'Sandisk Extreme Fit',b:'Sandisk',c:'Product VFX',d:'Introducing the SanDisk® Extreme Fit™ USB-C® Flash Drive — up to 1TB capacity, USB 3.2 Gen 1 speeds up to 400MB/s in a compact plug-and-stay design. My most watched film.',tools:['Kling','After Effects'],stat:'93.7M views'},
+ {id:'1233221413',t:'Titan Women’s Edge',b:'Titan',c:'AI Film',d:'A cinematic luxury film for Titan Edge, crafted entirely with AI — from the first frame to the final output. Every shot, movement and detail was designed, generated and refined in-house.',tools:['Kling 3.0','After Effects']},
+ {id:'1234289114',t:'Schwarzkopf SPA Essence',b:'Schwarzkopf',c:'AI Film',d:'A Schwarzkopf film made entirely with AI — from concept and first frame to the final output, designed, generated and refined in-house.',tools:['AI Video','Full AI production']},
+ {id:'1199149948',t:'CRED — Secure by Design',b:'CRED',c:'Product VFX',d:'Premium product visualisation for CRED — a cinematic phone-on-pedestal reveal with teal atmospheric lighting.',tools:['After Effects','3D Compositing']},
+ {id:'1199149923',t:'Mentos Pure Fresh',b:'Mentos',c:'Product VFX',d:'Condensation product VFX and an animated airplane cabin scene capturing the freshness burst concept.',tools:['Hailuo','Premiere Pro']},
+ {id:'1199149962',t:'TVS iQube',b:'TVS',c:'AI Film',d:'Cinematic day-to-night transition ad — racetrack golden hour scenes and spotlight sequences for the electric scooter launch.',tools:['Higgsfield','After Effects']},
+ {id:'1199149859',t:'Pond’s Hydra Miracle',b:'Pond’s',c:'Product VFX',d:'Morphing jar animation with dynamic liquid transformation effects — showcasing hydration technology through fluid motion design.',tools:['Kling','After Effects']},
+ {id:'1199149857',t:'Bajaj — Race Machine',b:'Bajaj',c:'Motion Design',d:'Motion design for Bajaj’s Non-Stick Soleplate iron — cinematic lighting and bold typography. Pure manual After Effects craftsmanship, no AI.',tools:['After Effects']},
+ {id:'1199149860',t:'IRTH — Chapter Two',b:'IRTH',c:'AI Film',d:'Second campaign for IRTH — the luxury handbag brand story continued with new motion concepts and AI-powered visual storytelling.',tools:['Kling','After Effects']},
+ {id:'1199149858',t:'Nexus',b:'Nexus',c:'Motion Design',d:'A bold brand campaign built on cinematic motion — dynamic transitions, striking visuals and precise craftsmanship.',tools:['After Effects','AI Video']},
+ {img:'../cred-2.jpg',t:'CRED — Design to Secure',b:'CRED',c:'Motion Design',d:'A cosmic take on CRED’s secure payment experience — floating spheres, a starfield backdrop and a dramatic green horizon.',tools:['After Effects','3D Elements']}
+];
+const R=[
+ {id:'1256961249',t:'India Sneaker Festival',b:'Chupa Chups',v:true},
+ {id:'1256961642',t:'“What If” trend reel',b:'Mentos',v:true},
+ {id:'1256961250',t:'Chupaween — India Map',b:'Chupa Chups',v:false},
+ {id:'1256961251',t:'Chupaween — Scan',b:'Chupa Chups',v:false}
+];
+const XP=[['Senior Motion Graphic Designer','Foxymoron','2026 – now'],['Motion Graphic Designer','Verve Media','2023 – 2025'],['Motion Graphic Designer','StarStruck by Sunny Leone','2023'],['Junior Motion Graphic Designer','Verve Media','2022 – 2023']];
+const TOOLS=['After Effects','Premiere Pro','Photoshop','Kling','Higgsfield','Runway','Hailuo / Minimax','Veo 3'];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T={};
+const thumb=id=>T[id]||(T[id]=fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${id}&width=1280`).then(r=>r.ok?r.json():Promise.reject())
+  .then(d=>d.thumbnail_url.replace(/_\d+(x\d+)?(?=\?|$)/,'_1280x800')).catch(()=>''));
+const src=p=>p.img?Promise.resolve(p.img):thumb(p.id);
+
+/* pixel h */
+const H=['10000','10000','10110','11001','10001','10001','10001'];
+$('#pxh').innerHTML=H.join('').split('').map(c=>c==='1'
+  ?`<i style="--d:${(Math.random()*3).toFixed(2)}s;--sx:${((Math.random()-.5)*160).toFixed(0)}%;--sy:${((Math.random()-.5)*160).toFixed(0)}%;--sr:${((Math.random()-.5)*120).toFixed(0)}deg"></i>`:'<i class="e"></i>').join('');
+/* footage fill for n */
+thumb('1199144512').then(u=>{if(u)$('#ftImg').setAttribute('href',u);});
+
+/* tickers */
+const tk=['rohan dhumal','✦','mumbai','✦','motion designer','✦','available for projects','✦'];
+const tkHtml=[...tk,...tk,...tk,...tk].map(w=>`<span class="${w==='✦'?'s':''}">${esc(w)}</span>`).join('');
+$('#tick').innerHTML=tkHtml;$('#tick2').innerHTML=tkHtml;
+
+/* wave word + contact letters */
+$('#wave').innerHTML=[...'move'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
+const cols=['#ff5a1f','#7b5cff','#ffc53d','#c8f23a','#ff7ad9'];
+$('#big').innerHTML=$('#big').textContent.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map((c,i)=>`<span class="bl" style="--c:${cols[(c.charCodeAt(0)+i)%cols.length]}">${esc(c)}</span>`).join('')}</span>`).join(' ');
+$('#big').setAttribute('aria-label',"let's make it move");
+
+/* cylinder */
+const N=P.length,ring=$('#ring'),stage=$('#stage');
+ring.innerHTML=P.map((p,i)=>`<button type="button" class="panel" data-i="${i}" aria-label="Open ${esc(p.t)}"><img alt="" data-k="${i}"/></button>`).join('');
+P.forEach((p,i)=>src(p).then(u=>{const im=ring.querySelector(`img[data-k="${i}"]`);if(u)im.src=u;}));
+$('#cAll').textContent=String(N).padStart(2,'0');
+const panels=$$('.panel');let Rz=0,step=360/N;
+function layout(){const w=stage.offsetWidth;Rz=Math.round((w/2)/Math.tan(Math.PI/N))+40;
+  panels.forEach((el,i)=>{el.style.transform=`rotateY(${i*step}deg) translateZ(${Rz}px)`;});}
+layout();addEventListener('resize',layout);
+let active=-1;
+function setActive(i){if(i===active)return;active=i;const p=P[i];
+  $('#capT').textContent=p.t;$('#capC').textContent=`${p.b} · ${p.c}${p.stat?' · '+p.stat:''}`;$('#cNow').textContent=String(i+1).padStart(2,'0');}
+const wrap=$('#cylWrap');
+function cyl(){const r=wrap.getBoundingClientRect(),dist=wrap.offsetHeight-innerHeight,q=Math.min(1,Math.max(0,-r.top/dist));
+  const ang=q*(N-1)*step;ring.style.transform=`translateZ(${-Rz}px) rotateY(${-ang}deg)`;
+  panels.forEach((el,i)=>{let d=((i*step-ang)%360+540)%360-180;const f=Math.cos(d*Math.PI/180);el.style.filter=`brightness(${(.12+.88*Math.pow(Math.max(0,f),2)).toFixed(2)})`;el.style.zIndex=Math.round(f*100)+100;});
+  setActive(Math.round(ang/step)%N);}
+$('#capB').onclick=()=>openCase(active,'p');
+ring.addEventListener('click',e=>{const b=e.target.closest('.panel');if(b)openCase(+b.dataset.i,'p');});
+
+/* social wall + list */
+Promise.all([...P,...R].map(src)).then(us=>{us=us.filter(Boolean);const tiles=[...us,...us,...us].slice(0,32);
+  $('#wall').innerHTML=[...tiles,...tiles].map(u=>`<div><img src="${esc(u)}" alt="" loading="lazy"/></div>`).join('');});
+$('#rlist').innerHTML=R.map((r,i)=>`<button type="button" data-r="${i}"><b>${esc(r.t)}</b><span class="mono">${esc(r.b)} ↗</span></button>`).join('');
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)openCase(+b.dataset.r,'r');});
+
+/* about lists */
+$('#xp').innerHTML=XP.map(([r,c,t])=>`<li><b>${esc(r)}</b><span>${esc(c)}</span><time>${esc(t)}</time></li>`).join('');
+$('#tools').innerHTML=TOOLS.map(t=>`<li>${esc(t)}</li>`).join('');
+
+/* case overlay */
+const cs=$('#case');let cur=0,mode='p',last=null;
+function openCase(i,m){mode=m;const L=m==='p'?P:R;cur=(i+L.length)%L.length;const p=L[cur];
+  if(!cs.classList.contains('open'))last=document.activeElement;
+  $('#cCat').textContent=m==='p'?`${p.b} · ${p.c}`:`${p.b} · Social`;$('#cTitle').textContent=p.t;
+  const pl=$('#cPlayer');pl.className='player'+(m==='r'&&p.v?' vert':'');
+  pl.innerHTML=p.id?`<iframe src="https://player.vimeo.com/video/${p.id}?autoplay=1&dnt=1" title="${esc(p.t)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<img src="${esc(p.img)}" alt="${esc(p.t)}"/>`;
+  $('#cDesc').textContent=p.d||'';
+  const f=[];if(p.stat)f.push(`<div><dt>Result</dt><dd class="hl">${esc(p.stat)}</dd></div>`);f.push(`<div><dt>Client</dt><dd>${esc(p.b)}</dd></div>`);
+  if(p.c)f.push(`<div><dt>Type</dt><dd>${esc(p.c)}</dd></div>`);if(p.tools)f.push(`<div><dt>Tools</dt><dd>${p.tools.map(esc).join(', ')}</dd></div>`);
+  $('#cFacts').innerHTML=f.join('');
+  const pv=L[(cur-1+L.length)%L.length],nx=L[(cur+1)%L.length];
+  $('#cPrev').innerHTML=`<small class="mono">← Prev</small><b>${esc(pv.t)}</b>`;$('#cNext').innerHTML=`<small class="mono">Next →</small><b>${esc(nx.t)}</b>`;
+  cs.classList.add('open');cs.scrollTop=0;document.body.style.overflow='hidden';$('#cClose').focus();}
+function closeCase(){cs.classList.remove('open');$('#cPlayer').innerHTML='';document.body.style.overflow='';if(last)last.focus();}
+$('#cClose').onclick=closeCase;$('#cPrev').onclick=()=>openCase(cur-1,mode);$('#cNext').onclick=()=>openCase(cur+1,mode);
+addEventListener('keydown',e=>{if(!cs.classList.contains('open'))return;if(e.key==='Escape')closeCase();if(e.key==='ArrowRight')openCase(cur+1,mode);if(e.key==='ArrowLeft')openCase(cur-1,mode);});
+
+/* cursor */
+const cu=$('#cur');let mx=-100,my=-100,cx=-100,cy=-100;
+if(fine){addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  document.addEventListener('mouseover',e=>{const p=e.target.closest('.panel,.rlist button');cu.classList.toggle('big',!!p);cu.textContent=p?'VIEW':'';});}
+
+/* section index */
+const idx=$('#idx'),links=$$('#idx a'),secs=links.map(a=>$(a.getAttribute('href')));
+function idxUp(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)k=i;});idx.classList.toggle('on',scrollY>innerHeight*.6&&k<secs.length-1);links.forEach((a,i)=>a.classList.toggle('on',i===k));}
+
+/* frame loop */
+(function loop(){if(fine){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cu.style.left=cx+'px';cu.style.top=cy+'px';}cyl();idxUp();requestAnimationFrame(loop);})();
+
+/* copy + clock */
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText('Rohandhumal26@gmail.com');b.textContent='Copied ✓';}catch(_){b.textContent='Copy failed — use the address above';}setTimeout(()=>b.textContent='Copy email',2200);};
+const clk=()=>{$('#clock').textContent='Mumbai '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST';};clk();setInterval(clk,30000);
+}
+</script>
+</body>
+</html>

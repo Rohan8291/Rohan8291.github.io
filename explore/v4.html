@@ -303,7 +303,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <div class="ph rv"><img src="../myphoto2.jpg" alt="Portrait of Rohan Dhumal" loading="lazy"/><div class="hud mono"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span><div class="r"><span>RD — 001</span><span>Mumbai</span></div><div class="r"><span></span></div></div></div>
     <div class="body">
       <p class="lead rv">Senior motion designer at Foxymoron. <span>I edit, animate, design sound and build 3D — and I'm always learning the next tool.</span></p>
-      <p class="rv">My work spans branded content for Converse, Titan, Schwarzkopf, Sandisk, CRED, Mentos, Pond's, TVS, Puma, Onitsuka Tiger, PhonePe, Snitch and luxury labels like IRTH.</p>
+      <p class="rv">My work spans branded content for Converse, Titan, Schwarzkopf, Sandisk, CRED, Mentos, Chupa Chups, Pond's, TVS, Puma, Onitsuka Tiger, PhonePe, Snitch and luxury labels like IRTH.</p>
       <ul class="xp mono rv" id="xp"></ul>
       <div class="tools mono rv" id="tools"></div>
     </div>
@@ -339,6 +339,8 @@ const P=[
  {id:'1199149933',t:'Sandisk Extreme Fit',b:'Sandisk',c:'Product VFX',y:'2025',s:'m',d:'Introducing the SanDisk® Extreme Fit™ USB-C® Flash Drive — up to 1TB, speeds up to 400MB/s, in a compact plug-and-stay design. My most watched film.',tools:['Kling','After Effects'],stat:'93.7M views'},
  {id:'1233221413',t:'Titan — Women’s Edge',b:'Titan',c:'AI Film',y:'2026',s:'s',d:'A cinematic luxury film for Titan Edge, crafted entirely with AI — every shot, movement and detail designed, generated and refined in-house.',tools:['Kling 3.0','After Effects']},
  {id:'1234289114',t:'Schwarzkopf SPA Essence',b:'Schwarzkopf',c:'AI Film',y:'2026',s:'s',d:'A Schwarzkopf Professional film made entirely with AI — from concept and first frame to the final output.',tools:['AI Video','Full AI production']},
+ {id:'1256961250',t:'Chupaween — India Map',b:'Chupa Chups',c:'Motion Design',d:'Part of Chupaween, the Halloween campaign for Chupa Chups — a spooky animated map of India in purple, pumpkins and fog.',tools:['After Effects']},
+ {id:'1256961251',t:'Chupaween — Scan & Pay',b:'Chupa Chups',c:'Motion Design',d:'Part of Chupaween, the Halloween campaign for Chupa Chups — a scan-to-play spot inviting fans to create their Halloween look and win rewards.',tools:['After Effects']},
  {id:'1199149948',t:'CRED — Secure by Design',b:'CRED',c:'Product VFX',y:'2025',s:'m',d:'Premium product visualisation for CRED — a cinematic phone-on-pedestal reveal with teal atmospheric lighting.',tools:['After Effects','3D Compositing']},
  {id:'1199149923',t:'Mentos Pure Fresh',b:'Mentos',c:'Product VFX',y:'2025',s:'',d:'Condensation product VFX and an animated airplane cabin scene capturing the freshness-burst concept.',tools:['Hailuo','Premiere Pro']},
  {id:'1199149962',t:'TVS iQube',b:'TVS',c:'AI Film',y:'2025',s:'',d:'A cinematic day-to-night transition ad — golden-hour racetrack scenes and spotlight sequences for the electric scooter launch.',tools:['Higgsfield','After Effects']},
@@ -404,7 +406,7 @@ $('#filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i
 const card=(p,i)=>`<button type="button" class="card rv" data-i="${i}" data-c="${esc(p.c)}" data-label="Play">
   <div class="thumb"><img alt="" loading="lazy"/><span class="tag mono">${esc(p.c)}</span>${p.stat?`<span class="stat mono">${esc(p.stat)}</span>`:''}
   <span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span></div>
-  <div class="c-meta"><span class="n mono">${pad(i+1)}</span><h3>${esc(p.t)}</h3><span class="mono dim">${esc(p.b)} · ${p.y}</span></div></button>`;
+  <div class="c-meta"><span class="n mono">${pad(i+1)}</span><h3>${esc(p.t)}</h3><span class="mono dim">${esc(p.b)}${p.y?' · '+p.y:''}</span></div></button>`;
 $('#grid').innerHTML=P.map(card).join('');
 $$('#grid .card').forEach((el,i)=>setImg(el.querySelector('img'),P[i]));
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;

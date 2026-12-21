@@ -50,8 +50,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:
 header.sc{background:rgba(9,9,9,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
 .brand b{font-weight:500;letter-spacing:-.01em;font-size:15px}
-.mark{width:22px;height:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.mark i{background:var(--ink)}.mark i:nth-child(2),.mark i:nth-child(6),.mark i:nth-child(7){background:transparent}.mark i:nth-child(9){background:var(--acc)}
+.mark{height:20px;width:auto;color:var(--ink);display:block;overflow:visible}
+.brand:hover .mark rect{animation:px .5s steps(2) 1}
+@keyframes px{50%{opacity:.25}}
 header nav{display:flex;gap:26px}
 header nav a{color:var(--dim);transition:color .2s}header nav a:hover{color:var(--ink)}
 .cta{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:background .25s,color .25s,border-color .25s}
@@ -240,7 +241,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <header id="hdr">
-  <a href="#top" class="brand" aria-label="Rohan Dhumal, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Rohan Dhumal</b></a>
+  <a href="#top" class="brand" aria-label="Rohan Dhumal, home"><svg class="mark" viewBox="0 0 10.84 4.84" aria-hidden="true"><g fill="currentColor"><rect x="0" y="0" width=".84" height=".84"/><rect x="1" y="0" width=".84" height=".84"/><rect x="2" y="0" width=".84" height=".84"/><rect x="5" y="0" width=".84" height=".84"/><rect x="6" y="0" width=".84" height=".84"/><rect x="7" y="0" width=".84" height=".84"/><rect x="0" y="1" width=".84" height=".84"/><rect x="3" y="1" width=".84" height=".84"/><rect x="5" y="1" width=".84" height=".84"/><rect x="8" y="1" width=".84" height=".84"/><rect x="0" y="2" width=".84" height=".84"/><rect x="1" y="2" width=".84" height=".84"/><rect x="2" y="2" width=".84" height=".84"/><rect x="5" y="2" width=".84" height=".84"/><rect x="8" y="2" width=".84" height=".84"/><rect x="0" y="3" width=".84" height=".84"/><rect x="2" y="3" width=".84" height=".84"/><rect x="5" y="3" width=".84" height=".84"/><rect x="8" y="3" width=".84" height=".84"/><rect x="0" y="4" width=".84" height=".84"/><rect x="3" y="4" width=".84" height=".84"/><rect x="5" y="4" width=".84" height=".84"/><rect x="6" y="4" width=".84" height=".84"/><rect x="7" y="4" width=".84" height=".84"/></g><rect x="10" y="4" width=".84" height=".84" fill="var(--acc)"/></svg><b>Rohan Dhumal</b></a>
   <nav class="mono" aria-label="Main"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#social">Social</a><a href="#about">About</a></nav>
   <a href="#contact" class="cta mono"><span class="sq"></span>Start a project</a>
 </header>

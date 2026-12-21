@@ -106,10 +106,9 @@ header nav a{color:var(--dim);transition:color .2s}header nav a:hover{color:var(
 
 /* section head */
 .sec{padding-top:clamp(90px,12vw,170px)}
-.s-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:end;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,40px)}
+.s-head{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,40px)}
 .s-head h2{font-weight:400;font-size:clamp(32px,4.4vw,68px);letter-spacing:-.04em;line-height:1}
 .s-head .r{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-@media(max-width:800px){.s-head{grid-template-columns:1fr}}
 
 /* work */
 .filters{display:flex;gap:4px;flex-wrap:wrap}
@@ -117,15 +116,12 @@ header nav a{color:var(--dim);transition:color .2s}header nav a:hover{color:var(
 .filters button:hover{color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
 .filters sup{font-size:9px;margin-left:4px;vertical-align:super}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,22px)}
-.card{grid-column:span 6;display:block;text-align:left;width:100%}
-.card.xl{grid-column:span 12}.card.m{grid-column:span 7}.card.s{grid-column:span 5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,22px)}
+.card{display:flex;flex-direction:column;text-align:left;width:100%}
 .card.hide{display:none}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
-.card.xl .thumb{aspect-ratio:21/9}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.16,1,.3,1),filter .6s;filter:saturate(.85)}
-.thumb iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:177.78%;min-height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;opacity:0;transition:opacity .6s;pointer-events:none}
-.card.xl .thumb iframe{width:100%;height:auto;aspect-ratio:16/9;min-height:0;min-width:0}
+.thumb iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02);border:0;opacity:0;transition:opacity .6s;pointer-events:none}
 .thumb iframe.live{opacity:1}
 .card:hover .thumb img{transform:scale(1.06);filter:saturate(1)}
 .thumb .tag{position:absolute;left:12px;top:12px;z-index:2;padding:5px 8px;background:rgba(9,9,9,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -134,11 +130,12 @@ header nav a{color:var(--dim);transition:color .2s}header nav a:hover{color:var(
 .thumb .br.a{transform:translate(6px,6px)}.thumb .br.b{transform:translate(-6px,6px)}.thumb .br.c{transform:translate(6px,-6px)}.thumb .br.d{transform:translate(-6px,-6px)}
 .card:hover .thumb .br,.card:focus-visible .thumb .br{opacity:1;transform:none}
 .c-meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:baseline;padding-top:14px}
-.c-meta h3{font-weight:500;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em}
+.c-meta h3{font-weight:500;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-meta>span:last-child{white-space:nowrap}
 .c-meta .n{color:var(--mute)}
 .card:hover h3{color:var(--acc)}
 h3{transition:color .25s}
-@media(max-width:800px){.card,.card.m,.card.s,.card.xl{grid-column:span 12}.card.xl .thumb{aspect-ratio:16/9}.card.xl .thumb iframe{width:177.78%;height:100%;aspect-ratio:auto}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
 
 /* statement */
 #stmt{font-weight:400;font-size:clamp(28px,4.2vw,64px);line-height:1.08;letter-spacing:-.035em;max-width:22ch}
@@ -161,14 +158,15 @@ h3{transition:color .25s}
 @media(max-width:800px){.nums,.svc{grid-template-columns:1fr}.nums div+div,.svc article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}.nums div{padding-bottom:20px}}
 
 /* social */
-.reels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:clamp(14px,1.6vw,22px);align-items:start}
-.reels .stack{display:grid;gap:clamp(14px,1.6vw,22px)}
-.reel{display:block;width:100%;text-align:left}
+.reels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);gap:clamp(14px,1.6vw,22px);align-items:stretch}
+.reels .stack{display:grid;grid-template-rows:1fr 1fr;gap:clamp(14px,1.6vw,22px)}
+.reel{display:flex;flex-direction:column;width:100%;text-align:left}
+.reel .thumb{flex:1}
 .reel .thumb{aspect-ratio:9/16}
-.reels .stack .reel .thumb{aspect-ratio:16/9}
-.reel .thumb iframe{min-width:100%;min-height:177.78%;width:100%;height:100%}
-.reels .stack .reel .thumb iframe{min-width:177.78%;min-height:100%}
-@media(max-width:800px){.reels{grid-template-columns:1fr 1fr}.reels .stack{grid-column:1/-1}}
+.reels .stack .reel .thumb{aspect-ratio:auto;min-height:0}
+.reel .thumb iframe{width:100%;height:100%}
+.reels .stack .reel .thumb iframe{width:auto;height:100%;aspect-ratio:16/9;min-width:100%}
+@media(max-width:800px){.reels{grid-template-columns:1fr 1fr}.reels .stack{grid-column:1/-1;grid-template-rows:none}.reels .stack .reel .thumb{aspect-ratio:16/9}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,90px)}
@@ -351,7 +349,7 @@ const P=[
  {img:'../cred-2.jpg',t:'CRED — Design to Secure',b:'CRED',c:'Motion Design',y:'2024',s:'xl',d:'A cosmic take on CRED’s secure payment experience — floating spheres, a starfield backdrop and a dramatic green horizon.',tools:['After Effects','3D Elements']}
 ];
 const R=[
- {id:'1256961249',t:'India Sneaker Festival',b:'Chupa Chups',v:1},
+ {id:'1256961249',t:'Sneaker Festival',b:'Chupa Chups',v:1},
  {id:'1256961642',t:'“What If” trend reel',b:'Mentos',v:1},
  {id:'1256961250',t:'Chupaween — India Map',b:'Chupa Chups',v:0},
  {id:'1256961251',t:'Chupaween — Scan & Pay',b:'Chupa Chups',v:0}
@@ -403,7 +401,7 @@ $('#playReel').onclick=()=>openCase(0,'reel');
 /* work grid */
 const cats=['All',...new Set(P.map(p=>p.c))];
 $('#filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}<sup>${c==='All'?P.length:P.filter(p=>p.c===c).length}</sup></button>`).join('');
-const card=(p,i)=>`<button type="button" class="card rv ${p.s}" data-i="${i}" data-c="${esc(p.c)}" data-label="Play">
+const card=(p,i)=>`<button type="button" class="card rv" data-i="${i}" data-c="${esc(p.c)}" data-label="Play">
   <div class="thumb"><img alt="" loading="lazy"/><span class="tag mono">${esc(p.c)}</span>${p.stat?`<span class="stat mono">${esc(p.stat)}</span>`:''}
   <span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span></div>
   <div class="c-meta"><span class="n mono">${pad(i+1)}</span><h3>${esc(p.t)}</h3><span class="mono dim">${esc(p.b)} · ${p.y}</span></div></button>`;
@@ -411,8 +409,7 @@ $('#grid').innerHTML=P.map(card).join('');
 $$('#grid .card').forEach((el,i)=>setImg(el.querySelector('img'),P[i]));
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;
-  $$('#grid .card').forEach(el=>{const on=c==='All'||el.dataset.c===c;el.classList.toggle('hide',!on);
-    el.classList.remove('xl','m','s');if(c==='All'&&P[+el.dataset.i].s)el.classList.add(P[+el.dataset.i].s);});});
+  $$('#grid .card').forEach(el=>{const on=c==='All'||el.dataset.c===c;el.classList.toggle('hide',!on);});});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openCase(+b.dataset.i,'p');});
 
 /* social */

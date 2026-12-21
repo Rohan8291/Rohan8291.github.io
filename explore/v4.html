@@ -70,11 +70,13 @@ header nav a{color:var(--dim);transition:color .2s}header nav a:hover{color:var(
 /* hero */
 .hero{padding-top:clamp(110px,15vh,150px);padding-bottom:clamp(40px,6vw,70px)}
 .h-top{display:flex;justify-content:space-between;gap:20px;margin-bottom:clamp(26px,4vw,48px)}
-.h-title{font-weight:400;font-size:clamp(40px,6.6vw,112px);line-height:.98;letter-spacing:-.045em;max-width:15ch}
+.h-title{font-weight:400;font-size:clamp(46px,8vw,132px);line-height:.96;letter-spacing:-.05em}
 .h-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
 .h-title .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms + .15s)}
 .ready .h-title .w>span{transform:none}
 .h-title em{font-style:normal;color:var(--dim)}
+.h-sub{margin-top:clamp(18px,2.4vw,30px);max-width:44ch;font-size:clamp(17px,1.6vw,23px);line-height:1.4;letter-spacing:-.015em;color:var(--dim);opacity:0;transform:translateY(12px);transition:opacity 1s .7s,transform 1s .7s cubic-bezier(.16,1,.3,1)}
+.ready .h-sub{opacity:1;transform:none}
 .h-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(30px,5vw,64px);padding-top:16px;border-top:1px solid var(--line)}
 .h-meta p+p{margin-top:4px}
 @media(max-width:800px){.h-meta{grid-template-columns:1fr 1fr}.h-top>span:last-child{display:none}}
@@ -250,7 +252,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 <main id="top">
 <section class="hero wrap" data-sec>
   <div class="h-top mono dim"><span><span class="sq"></span>Senior Motion Designer — Foxymoron</span><span>Available for projects</span></div>
-  <h1 class="h-title" id="hTitle">Motion design and AI&nbsp;film for brands that <em>refuse to stand&nbsp;still.</em></h1>
+  <h1 class="h-title" id="hTitle">Rohan Dhumal,<br/><em>motion designer.</em></h1>
+  <p class="h-sub">I make brand films, product VFX and AI&#8209;generated campaigns for brands like Converse, Titan, Sandisk and CRED.</p>
   <div class="h-meta mono">
     <div><p class="dim">Based in</p><p>Mumbai, India</p></div>
     <div><p class="dim">Focus</p><p>Brand films · Product VFX</p></div>

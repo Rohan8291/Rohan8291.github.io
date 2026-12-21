@@ -106,16 +106,18 @@ header nav a{color:var(--dim);transition:color .2s}header nav a:hover{color:var(
 
 /* section head */
 .sec{padding-top:clamp(90px,12vw,170px)}
-.s-head{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,40px)}
-.s-head h2{font-weight:400;font-size:clamp(32px,4.4vw,68px);letter-spacing:-.04em;line-height:1}
-.s-head .r{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.s-head{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,3vw,40px)}
+.s-head h2{font-weight:400;font-size:clamp(34px,4vw,60px);letter-spacing:-.04em;line-height:1}
+.s-head .r{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 
 /* work */
-.filters{display:flex;gap:4px;flex-wrap:wrap}
-.filters button{height:32px;padding:0 12px;border:1px solid var(--line);color:var(--dim);transition:all .2s}
+.filters{display:flex;gap:6px}
+.filters button{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;flex-shrink:0;border:1px solid rgba(255,255,255,.16);color:var(--dim);font-size:12px;white-space:nowrap;transition:all .2s}
 .filters button:hover{color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
-.filters sup{font-size:9px;margin-left:4px;vertical-align:super}
+.filters .ct{color:var(--mute);font-size:11px}
+.filters button[aria-pressed=true] .ct{color:#555}
+@media(max-width:800px){.s-head .r{display:grid;gap:18px}.filters{overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters button{height:38px;padding:0 14px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,22px)}
 .card{display:flex;flex-direction:column;text-align:left;width:100%}
 .card.hide{display:none}
@@ -402,7 +404,7 @@ $('#playReel').onclick=()=>openCase(0,'reel');
 
 /* work grid */
 const cats=['All',...new Set(P.map(p=>p.c))];
-$('#filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}<sup>${c==='All'?P.length:P.filter(p=>p.c===c).length}</sup></button>`).join('');
+$('#filters').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}<span class="ct">${String(c==='All'?P.length:P.filter(p=>p.c===c).length).padStart(2,'0')}</span></button>`).join('');
 const card=(p,i)=>`<button type="button" class="card rv" data-i="${i}" data-c="${esc(p.c)}" data-label="Play">
   <div class="thumb"><img alt="" loading="lazy"/><span class="tag mono">${esc(p.c)}</span>${p.stat?`<span class="stat mono">${esc(p.stat)}</span>`:''}
   <span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span></div>

@@ -238,7 +238,7 @@ footer a{color:var(--accent);text-decoration:none;}
 .reels-head{margin-top:90px;margin-bottom:28px;}
 .reels-title{font-weight:800;font-size:clamp(36px,4.5vw,68px);color:var(--white);line-height:1;}
 .reels-title em{font-style:normal;color:var(--accent);}
-.reels-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.reels-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,300px));gap:20px;}
 .reel-card{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--border);overflow:hidden;transition:border-color .4s,transform .6s cubic-bezier(.2,.8,.2,1);}
 .reel-card:nth-child(even){transform:translateY(40px);}
 .reel-card.rv.on:nth-child(even){transform:translateY(40px);}
@@ -476,32 +476,18 @@ footer{border-top:0;}
   <div class="reels-head rv"><div class="reel-tag">Short-Form</div><h3 class="reels-title">Social <em>Reels</em></h3></div>
   <div class="reels-row">
       <div class="reel-card rv">
-        <img data-vimeo="1256961642" alt="Chupa Chups — Halloween — Part 1" loading="lazy"/>
-        <button type="button" class="play-overlay" data-cursor="Play" aria-label="Play Chupa Chups Halloween — Part 1 reel" onclick="openVideo('https://player.vimeo.com/video/1256961642?autoplay=1',true)">
+        <img data-vimeo="1256961249" alt="Chupa Chups — India Sneaker Festival" loading="lazy"/>
+        <button type="button" class="play-overlay" data-cursor="Play" aria-label="Play Chupa Chups India Sneaker Festival reel" onclick="openVideo('https://player.vimeo.com/video/1256961249?autoplay=1',true)">
           <span class="play-circle" aria-hidden="true">▶</span>
         </button>
-        <div class="reel-meta"><span>Chupa Chups</span><b>Halloween — Part 1</b></div>
+        <div class="reel-meta"><span>Chupa Chups</span><b>India Sneaker Festival</b></div>
       </div>
       <div class="reel-card rv">
-        <img data-vimeo="1256961249" alt="Chupa Chups — Halloween — Part 2" loading="lazy"/>
-        <button type="button" class="play-overlay" data-cursor="Play" aria-label="Play Chupa Chups Halloween — Part 2 reel" onclick="openVideo('https://player.vimeo.com/video/1256961249?autoplay=1',true)">
+        <img data-vimeo="1256961642" alt="Mentos — “What If” Trend Reel" loading="lazy"/>
+        <button type="button" class="play-overlay" data-cursor="Play" aria-label="Play Mentos “What If” Trend Reel reel" onclick="openVideo('https://player.vimeo.com/video/1256961642?autoplay=1',true)">
           <span class="play-circle" aria-hidden="true">▶</span>
         </button>
-        <div class="reel-meta"><span>Chupa Chups</span><b>Halloween — Part 2</b></div>
-      </div>
-      <div class="reel-card rv">
-        <img data-vimeo="1256961250" alt="Chupa Chups — Sneaker Festival" loading="lazy"/>
-        <button type="button" class="play-overlay" data-cursor="Play" aria-label="Play Chupa Chups Sneaker Festival reel" onclick="openVideo('https://player.vimeo.com/video/1256961250?autoplay=1',true)">
-          <span class="play-circle" aria-hidden="true">▶</span>
-        </button>
-        <div class="reel-meta"><span>Chupa Chups</span><b>Sneaker Festival</b></div>
-      </div>
-      <div class="reel-card rv">
-        <img data-vimeo="1256961251" alt="Mentos — Reel" loading="lazy"/>
-        <button type="button" class="play-overlay" data-cursor="Play" aria-label="Play Mentos reel" onclick="openVideo('https://player.vimeo.com/video/1256961251?autoplay=1',true)">
-          <span class="play-circle" aria-hidden="true">▶</span>
-        </button>
-        <div class="reel-meta"><span>Mentos</span><b>Social Reel</b></div>
+        <div class="reel-meta"><span>Mentos</span><b>“What If” Trend Reel</b></div>
       </div>
   </div>
 </section>

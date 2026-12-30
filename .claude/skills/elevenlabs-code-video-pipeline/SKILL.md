@@ -182,7 +182,7 @@ Inspect the rendered film, not just the script or a successful render log. Extra
 
 For promotional, paid, or brand-channel work, also apply these boundaries to the actual text, visuals, and audio:
 
-- No political figures, party messages, election content, or war content. Historical figures require the relevant brand review before use; a generic character can illustrate the mechanism without recreating a likeness.
+- No party messages or election content. History, including historical figures and battles, is fine when it is sourced and respectful: separate fact from tradition, depict revered figures with dignity, and do not frame any community as the enemy. In sponsored or brand work, get the brand's approval before using them.
 - No sexualized framing, sexual content involving minors, slurs, racial caricatures, or identity-based jokes.
 - No realistic gore, violence against recognizable real people, or real tragedy used as a gag, spectacle, or sales hook.
 - No unauthorized third-party IP, recognizable likenesses, voice imitation, or misleading endorsement. If rights are unresolved, use original alternatives or obtain rights review before release.
